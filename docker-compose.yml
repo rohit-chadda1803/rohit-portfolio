@@ -1,0 +1,26 @@
+# Local full backend with Postgres. Run: docker compose up --build
+# Then in another terminal: cd frontend && npm install && npm run dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+      POSTGRES_DB: portfolio
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    restart: on-failure
+    depends_on: [db]
+    ports: ["8000:8000"]
+    environment:
+      DEBUG: "1"
+      DATABASE_URL: postgresql://portfolio:portfolio@db:5432/portfolio
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      # Local-only admin login. Never reuse these in production.
+      DJANGO_SUPERUSER_USERNAME: admin
+      DJANGO_SUPERUSER_EMAIL: admin@example.com
+      DJANGO_SUPERUSER_PASSWORD: admin12345
+volumes:
+  pgdata: {}

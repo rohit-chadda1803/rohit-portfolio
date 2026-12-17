@@ -1,0 +1,321 @@
+{
+  "projects": [
+    {
+      "slug": "nodeflow",
+      "title": "NodeFlow",
+      "tag": "Team project · I owned the backend",
+      "featured": true,
+      "summary": "Drag, connect and run AI-powered workflows on a visual canvas.",
+      "bullets": [
+        "Execution engine on Inngest that runs multi-node pipelines in order (topological sort) with automatic retries, up to 3x.",
+        "Interactive drag-and-drop canvas built with React Flow and Jotai state.",
+        "Backend on tRPC, Prisma and Neon Postgres, with queueing and server-side pagination.",
+        "BetterAuth login and Polar.sh plan-based billing.",
+        "Google Forms webhooks, plus Gemini and Groq AI nodes with live node-by-node status."
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "tRPC",
+        "Prisma",
+        "Inngest",
+        "React Flow"
+      ],
+      "live_url": "https://axionflow-gilt.vercel.app/",
+      "repo_url": "https://github.com/ShreyashXP095/automateit",
+      "cover": "/projects/nodeflow/cover.png",
+      "detail": {
+        "overview": "NodeFlow is a full-stack visual workflow automation platform. People build a pipeline of triggers and actions on a drag-and-drop canvas, then run it with reliable background execution and see each step’s status as it happens.",
+        "role": "Team project. I owned the backend: the API layer, execution engine, queueing, authentication, billing and pagination, and I contributed to the React Flow canvas. Teammates built most of the interface and styling.",
+        "architecture": [
+          {
+            "title": "Trigger",
+            "desc": "A workflow starts from a webhook, such as a Google Forms submission, or from a manual run."
+          },
+          {
+            "title": "API",
+            "desc": "Typed tRPC procedures validate the request and Prisma persists workflows and runs in Neon Postgres."
+          },
+          {
+            "title": "Queue",
+            "desc": "The run is handed to Inngest as a background job, so the request returns quickly and the work is durable."
+          },
+          {
+            "title": "Execute",
+            "desc": "Nodes resolve in dependency order using a topological sort of the workflow graph (DAG). Nodes include Gemini and Groq AI steps and messages to Discord and Slack."
+          },
+          {
+            "title": "Retry",
+            "desc": "Transient failures retry automatically, up to 3 times, before a run is marked failed."
+          },
+          {
+            "title": "Report",
+            "desc": "Node-by-node status updates in real time, and plan-based limits enforced through Polar.sh billing."
+          }
+        ],
+        "stack": [
+          "Next.js 16",
+          "TypeScript",
+          "tRPC v11",
+          "Neon Postgres",
+          "Prisma ORM",
+          "Inngest",
+          "React Flow",
+          "Jotai",
+          "Tailwind CSS",
+          "BetterAuth",
+          "Polar.sh",
+          "Gemini",
+          "Groq",
+          "Sentry"
+        ],
+        "gallery": [
+          {
+            "src": "/projects/nodeflow/canvas.png",
+            "hint": "Add: workflow canvas screenshot\npublic/projects/nodeflow/canvas.png"
+          },
+          {
+            "src": "/projects/nodeflow/execution.png",
+            "hint": "Add: execution status screenshot\npublic/projects/nodeflow/execution.png"
+          },
+          {
+            "src": "/projects/nodeflow/billing.png",
+            "hint": "Add: billing or plans screenshot\npublic/projects/nodeflow/billing.png"
+          },
+          {
+            "src": "/projects/nodeflow/nodes.png",
+            "hint": "Add: AI nodes screenshot\npublic/projects/nodeflow/nodes.png"
+          }
+        ]
+      },
+      "order": 0
+    },
+    {
+      "slug": "cobrakai",
+      "title": "CobraKai",
+      "tag": "Built for Turing Playground AI hackathon",
+      "featured": false,
+      "summary": "Upload a photo of a Sudoku puzzle and get it solved. OpenCV finds the grid and Tesseract reads each cell, with 76% precision on 800+ Kaggle images. A Django backend serves a Tailwind CSS interface with live visual feedback.",
+      "bullets": [
+        "Custom OpenCV pipeline for image thresholding and contour detection.",
+        "Tesseract OCR digitises each cell, with 76% precision on a Kaggle set of 800+ images.",
+        "Backtracking solver served through Django, with a Tailwind CSS interface showing live visual feedback."
+      ],
+      "tech": [
+        "Django",
+        "OpenCV",
+        "Tesseract OCR",
+        "Python",
+        "Tailwind CSS"
+      ],
+      "live_url": "",
+      "repo_url": "https://github.com/bot-squad129/CobraKai",
+      "cover": "/projects/cobrakai/cover.png",
+      "detail": {
+        "overview": "Photograph a Sudoku puzzle, upload it, and get the solved grid back. CobraKai turns a raw image into digits with a computer vision pipeline, then solves the puzzle.",
+        "role": "I owned the project end to end, from the image pipeline and OCR to the solver and the Django web app.",
+        "architecture": [
+          {
+            "title": "Upload",
+            "desc": "The user uploads a photo of a puzzle through the Django app."
+          },
+          {
+            "title": "Preprocess",
+            "desc": "OpenCV applies image thresholding and contour detection to find the grid."
+          },
+          {
+            "title": "Extract",
+            "desc": "The grid is split into cells and each cell is isolated."
+          },
+          {
+            "title": "Read",
+            "desc": "Tesseract OCR digitises the characters, reaching 76% precision on a Kaggle dataset of 800+ images."
+          },
+          {
+            "title": "Solve",
+            "desc": "A backtracking script solves the puzzle from the extracted digits."
+          },
+          {
+            "title": "Show",
+            "desc": "Django renders the result with visual feedback styled in Tailwind CSS."
+          }
+        ],
+        "stack": [
+          "Django",
+          "Python",
+          "OpenCV",
+          "Tesseract OCR",
+          "Tailwind CSS"
+        ],
+        "gallery": [
+          {
+            "src": "/projects/cobrakai/upload.png",
+            "hint": "Add: upload screen screenshot\npublic/projects/cobrakai/upload.png"
+          },
+          {
+            "src": "/projects/cobrakai/solved.png",
+            "hint": "Add: solved grid screenshot\npublic/projects/cobrakai/solved.png"
+          }
+        ]
+      },
+      "order": 1
+    },
+    {
+      "slug": "mycart",
+      "title": "mycart",
+      "tag": "Blend of e-commerce with product blogs",
+      "featured": false,
+      "summary": "E-commerce with a built-in blog: authentication, product and blog CRUD, categories, and a responsive storefront with a product slider. The free host can take about a minute to wake.",
+      "bullets": [
+        "User authentication.",
+        "Product and blog CRUD on a Django backend.",
+        "Product categories.",
+        "Responsive frontend with a product slider."
+      ],
+      "tech": [
+        "Django",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "live_url": "https://mycart-shop-and-blog.onrender.com/shop/",
+      "repo_url": "https://github.com/bot-squad129",
+      "cover": "/projects/mycart/cover.png",
+      "detail": {
+        "overview": "A full-fledged e-commerce app that combines a shop with product blogs, so products and the content around them live in one place.",
+        "role": "I owned the project, covering the Django backend and the responsive frontend.",
+        "architecture": [
+          {
+            "title": "Browse",
+            "desc": "A responsive storefront with categories and a product slider."
+          },
+          {
+            "title": "Sign in",
+            "desc": "User authentication for shoppers."
+          },
+          {
+            "title": "Catalogue",
+            "desc": "Product CRUD and categorisation in the Django backend."
+          },
+          {
+            "title": "Blog",
+            "desc": "Blog CRUD tied to the shop, for stories and guides about products."
+          }
+        ],
+        "stack": [
+          "Django",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Bootstrap"
+        ],
+        "gallery": [
+          {
+            "src": "/projects/mycart/shop.png",
+            "hint": "Add: storefront screenshot\npublic/projects/mycart/shop.png"
+          },
+          {
+            "src": "/projects/mycart/blog.png",
+            "hint": "Add: blog screenshot\npublic/projects/mycart/blog.png"
+          }
+        ]
+      },
+      "order": 2
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "items": [
+        "C++",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "SQL"
+      ],
+      "order": 0
+    },
+    {
+      "name": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "HTML and CSS"
+      ],
+      "order": 1
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "Django",
+        "Django REST Framework",
+        "tRPC",
+        "REST APIs"
+      ],
+      "order": 2
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "Prisma ORM"
+      ],
+      "order": 3
+    },
+    {
+      "name": "AI",
+      "items": [
+        "Generative AI",
+        "LLMs",
+        "RAG",
+        "Embeddings",
+        "Gemini",
+        "Groq"
+      ],
+      "order": 4
+    },
+    {
+      "name": "Architecture",
+      "items": [
+        "System design",
+        "API design",
+        "Background jobs",
+        "Error monitoring"
+      ],
+      "order": 5
+    },
+    {
+      "name": "Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "Jupyter Notebook",
+        "Google Colab",
+        "GraphQL",
+        "GitHub Copilot",
+        "AI agents",
+        "and many more"
+      ],
+      "order": 6
+    }
+  ],
+  "achievements": [
+    {
+      "value": "1800+",
+      "label": "LeetCode rating",
+      "order": 0
+    },
+    {
+      "value": "1500+",
+      "label": "problems solved",
+      "order": 1
+    },
+    {
+      "value": "AIR 180",
+      "label": "NIMCET 2024",
+      "order": 2
+    }
+  ]
+}
