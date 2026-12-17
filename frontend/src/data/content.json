@@ -178,8 +178,8 @@
         "Bootstrap"
       ],
       "live_url": "https://mycart-shop-and-blog.onrender.com/shop/",
-      "repo_url": "https://github.com/bot-squad129",
-      "cover": "/projects/mycart/cover.png",
+      "repo_url": "https://github.com/rohit-chadda1803/django-e-commerce-site",
+      "cover": "/projects/mycart/cover.svg",
       "detail": {
         "overview": "A full-fledged e-commerce app that combines a shop with product blogs, so products and the content around them live in one place.",
         "role": "I owned the project, covering the Django backend and the responsive frontend.",
