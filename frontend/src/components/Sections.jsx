@@ -159,6 +159,7 @@ export function Contact() {
           )}
       </div>
       {API && <ContactForm />}
+      {/* agr connected ni backend message service, then don't show message box - in case mere backend deploy plan ended */}
     </section>
   );
 }
