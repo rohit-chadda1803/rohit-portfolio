@@ -2,6 +2,10 @@
 // the site still works: it uses the bundled content and a mailto fallback.
 export const API = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
+// for formspree form
+export const FORM_URL = import.meta.env.VITE_FORMSPREE_URL || "";
+
+
 async function timed(url, opts = {}, ms = 6000) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
@@ -20,6 +24,19 @@ export async function fetchContent() {
 }
 
 export async function sendContact(body) {
+  // for formsPree
+  if (FORM_URL) {
+    const { website, ...fields } = body;
+    if (website) return; // hidden spam field was filled, so skip silently // form's website filled is'nt visible to humans, if it filled means bot there. 
+    await timed(FORM_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(fields),
+    }, 15000);
+    return;
+  }
+  // formsPree Part done. 
+
   if (!API) throw new Error("No API configured");
   // Free hosts can take about a minute to wake up, so wait longer here.
   await timed(`${API}/api/contact/`, {

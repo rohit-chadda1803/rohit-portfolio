@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { profile, principles, services } from "../data/profile";
-import { API, sendContact } from "../api";
+import { API, FORM_URL, sendContact } from "../api";
 import Shot from "./Shot";
 
 export function Highlights({ items }) {
@@ -158,8 +158,9 @@ export function Contact() {
            
           )}
       </div>
-      {API && <ContactForm />}
-      {/* agr connected ni backend message service, then don't show message box - in case mere backend deploy plan ended */}
+      
+      {(FORM_URL || API) && <ContactForm />}
+      {/* agr connected ni backend message service/forms service, then don't show message box - in case mere backend deploy plan ended */}
     </section>
   );
 }
